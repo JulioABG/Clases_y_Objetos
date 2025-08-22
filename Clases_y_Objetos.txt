@@ -1,0 +1,46 @@
+// Rutina para el Gymm, el codigo muestra al usiario una rutina de pecho para el gimnasio
+
+fun main() {
+    val ejercicio = Ejercicio("Press de banca", 3, 8)
+    val descanso = Descanso(180)
+    val nutri = Nutricion("Proteina", 140.0)
+    val rutina = Rutina("Rutina de Pecho", ejercicio, descanso, nutri)
+    val gym = Gimnasio("Smartfit", rutina)
+
+    gym.mostrarRutina()
+}
+
+class Rutina(val nombre: String, val ejercicio: Ejercicio, val descanso: Descanso, val nutri: Nutricion) {
+    fun mostrarRutina() {
+        println("=== $nombre ===")
+        ejercicio.mostrarEjercicio()
+        descanso.mostrarDescanso()
+        nutri.mostrarNutricion()
+    }
+}
+
+class Ejercicio(val nombre: String, val series: Int, val repeticiones: Int) {
+    fun mostrarEjercicio() {
+        println("Ejercicio: $nombre - Series: $series x Reps: $repeticiones")
+    }
+}
+
+class Descanso(val segundos: Int) {
+    fun mostrarDescanso() {
+        println("Descanso entre series: $segundos segundos")
+    }
+}
+
+class Nutricion(val suplemento: String, val gramos: Double) {
+    fun mostrarNutricion() {
+        println("Suplemento recomendado: $suplemento ($gramos g)")
+    }
+}
+
+class Gimnasio(val nombre: String, val rutina: Rutina) {
+    fun mostrarRutina() {
+        println("$nombre te da la bienvenida")
+        rutina.mostrarRutina()
+    }
+}
+
